@@ -46,9 +46,8 @@ LEFT JOIN ventas v
     ON c.id_cliente = v.id_cliente
 WHERE v.id_venta IS NULL;
 
--- Hallazgo: No se encontraron clientes sin ventas.
--- Para el area de CRM, los 5 clientes registrados
--- tienen al menos una compra realizada.
+-- Hallazgo: Se encontraron 0 clientes sin ventas de un total de 5.
+-- CRM no tiene clientes sin compras pendientes de contactar.
 
 
 
@@ -70,9 +69,8 @@ LEFT JOIN ventas v
     ON p.id_producto = v.id_producto
 WHERE v.id_venta IS NULL;
 
--- Hallazgo: No se encontraron productos sin ventas.
--- Para el area de producto, los 6 articulos del
--- catalogo tienen al menos una venta registrada.
+-- Hallazgo: Se encontraron 0 productos sin ventas de un total de 6.
+-- El area de producto no detecto articulos sin movimiento.
 
 
 
