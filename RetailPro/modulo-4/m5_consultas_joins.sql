@@ -1,8 +1,7 @@
-
 USE Ventas_Tech_DB;
 GO
 
--- CONSULTA 1: VISTA BASE DEL PROYECTO
+-- CONSULTA 1: VISTA BASE DEL PROYECTO (INNER JOIN)
 -- Proposito: unir las ventas con los datos de
 -- clientes, productos y categorias para Power BI.
 
@@ -27,13 +26,10 @@ INNER JOIN categorias cat
 ORDER BY v.fecha_venta;
 
 -- Hallazgo: Las 10 ventas registradas suman $6444.
--- La categoria Computacion fue la que mas facturo,
--- con un total de $4950.
+-- Computacion fue la categoria que mas facturo, con $4950.
 
 
-
-
--- CONSULTA 2: CLIENTES SIN VENTAS
+-- CONSULTA 2: CLIENTES SIN VENTAS (LEFT JOIN)
 -- Proposito: identificar clientes registrados
 -- que nunca realizaron compras para el area de CRM.
 
@@ -47,14 +43,10 @@ LEFT JOIN ventas v
 WHERE v.id_venta IS NULL;
 
 -- Hallazgo: Se encontraron 0 clientes sin ventas de un total de 5.
--- CRM no tiene clientes sin compras pendientes de contactar.
+-- CRM no necesita realizar acciones de primera compra para estos clientes.
 
 
-
-
-
-
--- CONSULTA 3: PRODUCTOS SIN VENTAS
+-- CONSULTA 3: PRODUCTOS SIN VENTAS (LEFT JOIN)
 -- Proposito: identificar productos del catalogo
 -- que nunca se vendieron para el area de producto.
 
@@ -63,7 +55,7 @@ SELECT
     c.nombre_categoria AS categoria,
     p.precio
 FROM productos p
-INNER JOIN categorias c
+LEFT JOIN categorias c
     ON p.id_categoria = c.id_categoria
 LEFT JOIN ventas v
     ON p.id_producto = v.id_producto
@@ -73,13 +65,10 @@ WHERE v.id_venta IS NULL;
 -- El area de producto no detecto articulos sin movimiento.
 
 
-
-
-
-
--- CONSULTA 4: CONSOLIDADO CON UNION ALL
+-- CONSULTA 4: CONSOLIDADO POR CANAL (UNION ALL)
 -- Proposito: comparar la facturacion de dos
 -- periodos utilizando UNION ALL.
+-- Cada periodo se identifica mediante un canal literal.
 
 SELECT
     canal,
@@ -104,10 +93,5 @@ FROM (
 GROUP BY canal
 ORDER BY canal;
 
-
--- Hallazgo: El segundo periodo facturo $3454,
--- superando al primero por $464.
--- En total, ambos periodos sumaron $6444.
-
-
-
+-- Hallazgo: El segundo periodo facturo $3454, superando al primero
+-- por $464. En total, ambos periodos sumaron $6444.
